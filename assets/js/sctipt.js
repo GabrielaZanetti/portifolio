@@ -97,6 +97,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const grid = document.getElementById("lista-projetos");
+    const details = document.getElementById("detalhes-projeto");
+    const techIcons = ["python", "html", "css", "php"];
+
+    function renderTechs(techs) {
+        return techs
+            .map(tech => techIcons.includes(tech)
+                ? `<img alt="${tech}" src="assets/image/${tech}.svg">`
+                : `<span>${tech}</span>`)
+            .join(" ");
+    }
+
+    function openDetails(project) {
+        details.querySelector(".details-content").innerHTML = `
+            <h3 id="detalhes-titulo">${project.title}</h3>
+            <img src="assets/image/${project.linkImg}" alt="Tela do projeto ${project.title}">
+            <ul>${project.sobre.map(item => `<li>${item}</li>`).join("")}</ul>
+            <div class="project-tech">${renderTechs(project.tecnologias)}</div>
+            ${project.privado ? "<p>O código deste projeto é privado.</p>" : ""}
+        `;
+        details.showModal();
+    }
+
+    details.addEventListener("click", event => {
+        if (event.target === details) details.close();
+    });
 
     fetch("assets/json/listaProjetos.json")
         .then(response => {
@@ -110,24 +135,32 @@ document.addEventListener("DOMContentLoaded", () => {
                 const card = document.createElement("div");
                 card.classList.add("project-card");
 
+                // Repositório privado nunca vira link: o visitante receberia um 404.
+                const url = project.demo
+                    || (project.privado ? null : `https://github.com/GabrielaZanetti/${project.link}`);
+                const image = `<img src="assets/image/${project.linkImg}" alt="Tela do projeto ${project.title}">`;
+
                 card.innerHTML = `
-                    <div class="card-img"><img src="assets/image/${project.linkImg}"></img></div>
+                    ${url
+                        ? `<a href="${url}" class="card-img" target="_blank" rel="noopener noreferrer">${image}</a>`
+                        : `<button type="button" class="card-img open-details">${image}</button>`}
 
                     <div class="project-content">
                         <h3>${project.title}</h3>
                         <p>${project.resumo}</p>
-                        <div class="item-between">
-                            <div class="project-tech">
-                                ${project.tecnologias
-                                    .map(tech => `<img alt="${tech}" src="assets/image/${tech}.svg"></img>`)
-                                    .join(" ")}
-                            </div>
-                            <a href="https://github.com/GabrielaZanetti/${project.link}" class="link" target="_blank">
-                                Ver projeto
-                            </a>
+                        <div class="project-tech">${renderTechs(project.tecnologias)}</div>
+                        <div class="project-actions">
+                            <button type="button" class="link open-details">Detalhes</button>
+                            ${url
+                                ? `<a href="${url}" class="link" target="_blank" rel="noopener noreferrer">${project.demo ? "Ver demo" : "Ver projeto"}</a>`
+                                : ""}
                         </div>
                     </div>
                 `;
+
+                card.querySelectorAll(".open-details").forEach(button => {
+                    button.addEventListener("click", () => openDetails(project));
+                });
 
                 grid.appendChild(card);
             });

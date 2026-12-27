@@ -1,10 +1,81 @@
 [
     {
+        "title": "RatInvest",
+        "linkImg": "ratinvest.webp",
+        "demo": "https://ratinvest.vercel.app",
+        "privado": true,
+        "tecnologias": [
+            "React Native",
+            "Angular",
+            "TypeScript",
+            "Supabase"
+        ],
+        "resumo": "Organização financeira pessoal, com app mobile e versão web.",
+        "sobre": [
+            "Registro de entradas, saídas e investimentos, com lançamentos recorrentes.",
+            "Resumo anual com categorias mais gastas e evolução mês a mês.",
+            "App em React Native com Expo e site em Angular, com os mesmos dados no Supabase."
+        ]
+    },
+    {
+        "title": "Agro Doctor",
+        "linkImg": "agro-doctor.webp",
+        "privado": true,
+        "tecnologias": [
+            "React",
+            "React Native",
+            "FastAPI",
+            "TensorFlow Lite"
+        ],
+        "resumo": "Diagnóstico de doenças de plantas a partir de fotos.",
+        "sobre": [
+            "O usuário envia fotos e recebe a cultura, o diagnóstico provável e o nível de confiança.",
+            "Cada diagnóstico traz recomendações do que fazer e de como prevenir.",
+            "Modelo próprio de visão computacional, servido por uma API em Python, com interface web e app mobile. O modelo está em evolução."
+        ]
+    },
+    {
+        "title": "ChronoClass",
+        "linkImg": "chronoclass.webp",
+        "privado": true,
+        "tecnologias": [
+            "React",
+            "FastAPI",
+            "PostgreSQL",
+            "OR-Tools"
+        ],
+        "resumo": "Geração automática de grades escolares, desenvolvida em dupla.",
+        "sobre": [
+            "Monta a grade respeitando professores, salas, turmas e carga horária.",
+            "Pesos ajustáveis para as preferências, como evitar aulas seguidas da mesma disciplina.",
+            "Ajustes manuais, filtros e exportação em CSV e PDF."
+        ]
+    },
+    {
+        "title": "Purplex",
+        "linkImg": "purplex.svg",
+        "privado": true,
+        "tecnologias": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "HeroUI"
+        ],
+        "resumo": "Gerenciador de loja: pedidos, receitas e caixa.",
+        "sobre": [
+            "Agenda de pedidos e entregas da semana.",
+            "Cadastro de receitas e ingredientes.",
+            "Controle de caixa e movimentações financeiras."
+        ]
+    },
+    {
         "title": "Automatização",
         "linkImg": "automatizacao.gif",
         "link": "curso-python/tree/main/aula1",
         "repositorio": true,
-        "tecnologias": ["python"],
+        "tecnologias": [
+            "python"
+        ],
         "resumo": "Projeto de automatização de tarefas.",
         "sobre": [
             "Cadastrar Produtos Automaticamente: Utilizar um arquivo CSV contendo informações de produtos (como código, marca, tipo, preço unitário, custo e observações) para cadastrar esses produtos em um sistema de forma automatizada.",
@@ -16,7 +87,11 @@
         "linkImg": "chat.gif",
         "link": "curso-python/tree/main/aula4",
         "repositorio": true,
-        "tecnologias": ["python", "html", "css"],
+        "tecnologias": [
+            "python",
+            "html",
+            "css"
+        ],
         "resumo": "Projeto de um chat ao vivo.",
         "sobre": [
             "Conexão em Tempo Real: Permite que os usuários se conectem ao chat e vejam as mensagens em tempo real.",
